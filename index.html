@@ -3,36 +3,100 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lamp</title>
+    <title>Screen counter</title>
   </head>
   <body>
 
     <script src="https://app.protobject.com/framework/p.js"></script>
     <script src="config.js"></script>
     
-    <h1 style="font-family:sans-serif; text-align:center; margin-top:20px">This is the lamp</h1>
+    <h1 style="font-family:sans-serif; text-align:center; margin-top:20px">Baños disponibles</h1>
     <script>
       // This file, index.html, defines a lamp.
       // An instance of the lamp is created with the specified dimensions and position.
-      const lamp = new Protobject.Lamp({
-        width: "calc(100% - 160px)", // Lamp width
-        height: "calc(100% - 160px)", // Lamp height
-        top: "80px", // Position from the top
-        left: "80px", // Position from the left
-        zIndex: 5,
-        borderRadius: "20px"
-      });
+      // const lamp = new Protobject.Lamp({
+      //   width: "calc(100% - 1000px)", // Lamp width
+      //   height: "calc(100% - 300px)", // Lamp height
+      //   top: "80px", // Position from the top
+      //   left: "20px", // Position from the left
+      //   zIndex: 5,
+      //   borderRadius: "20px"
+      // });
+
+      var active = 2;
 
       // Event triggered when a message is received.
       // If the received message is 'true', the lamp turns on with red light.
       // If the message is 'false', the lamp turns off.
       Protobject.Core.onReceived(function (message) {
         if (message) {
-          lamp.setColor({ r: 255, g: 0, b: 0 }); // Green light (RGB: 0, 255, 0)
+          //lamp.setColor({ r: 255, g: 0, b: 0 }); // Green light (RGB: 0, 255, 0)
+          active -= 1
         } else {
-          lamp.setColor({ r: 0, g: 255, b: 0 }); // Off (RGB: 0, 0, 0)
+          //lamp.setColor({ r: 0, g: 255, b: 0 }); // Off (RGB: 0, 0, 0)
+          active += 1
+        }
+        myText2.setText(`Baños ingeniería 3: ${active}`);
+      });
+
+      const myText = new Protobject.Text({
+        placeholder: '',
+        defaultText: '',
+        editable: false,
+        style: {
+            backgroundColor: 'lightyellow',
+            border: '1px solid black',
+            top: "80px", // Position from the top
+            left: "20px",
+            right: "30px",
+            width: "calc(100% - 1000px)", // Lamp width
+            height: "calc(100% - 700px)",
+            fontSize: "40px", 
+            margin: "20px",
         }
       });
+      const myText1 = new Protobject.Text({
+        placeholder: '',
+        defaultText: '',
+        editable: false,
+        style: {
+            backgroundColor: 'lightyellow',
+            border: '1px solid black',
+            top: "280px", // Position from the top
+            left: "20px",
+            right: "30px",
+            width: "calc(100% - 1000px)", // Lamp width
+            height: "calc(100% - 700px)",
+            fontSize: "40px", 
+            margin: "20px",
+        }
+      });
+      const myText2 = new Protobject.Text({
+        placeholder: '',
+        defaultText: '',
+        editable: false,
+        style: {
+            backgroundColor: 'lightyellow',
+            border: '1px solid black',
+            top: "480px", // Position from the top
+            left: "20px",
+            right: "30px",
+            width: "calc(100% - 1000px)", // Lamp width
+            height: "calc(100% - 700px)",
+            fontSize: "40px", 
+            margin: "20px",
+        }
+      });
+
+      myText.setText(`Baños ingeniería 1: 10`);
+      myText1.setText("Baños ingeniería 2: 5");
+      myText2.setText(`Baños ingeniería 3: ${active}`);
+
+      //Set Editable
+      myText.setEditable(false)
+      myText1.setEditable(false)
+      myText2.setEditable(true)
+
     </script>
   </body>
   <style>
